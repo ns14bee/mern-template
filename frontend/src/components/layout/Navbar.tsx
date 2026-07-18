@@ -6,7 +6,7 @@ export function Navbar() {
 
   return (
     <nav className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to={user ? '/dashboard' : '/'} className="font-semibold text-slate-900">
           MERN Template
         </Link>

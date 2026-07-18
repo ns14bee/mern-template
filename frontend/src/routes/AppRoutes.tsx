@@ -1,4 +1,3 @@
-// frontend/src/routes/AppRoutes.tsx
 import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
 import { AppLayout } from '../components/layout/AppLayout';
