@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      # These two must point at the docker-compose network, not the host —
+      # override whatever is in backend/.env regardless of its local-dev value.
+      MONGO_URI: mongodb://mongo:27017/mern_template
+      CORS_ORIGIN: http://localhost:8081
+    ports:
+      - '5000:5000'
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '--spider', '-q', 'http://localhost:5000/api/health']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Baked into the browser bundle at build time, so it must be a
+        # host-reachable URL (the backend's published port), not the
+        # "backend" service name.
+        VITE_API_URL: http://localhost:5000/api
+    ports:
+      - '8081:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

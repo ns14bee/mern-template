@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
+import { ErrorMessage } from '../components/ErrorMessage';
 import { useAuth } from '../hooks/useAuth';
 import { registerSchema, type RegisterFormValues } from '../validations/auth.schema';
 
@@ -76,7 +77,7 @@ export function Register() {
           )}
         </div>
 
-        {serverError && <p className="text-sm text-red-600">{serverError}</p>}
+        {serverError && <ErrorMessage message={serverError} />}
 
         <button
           type="submit"

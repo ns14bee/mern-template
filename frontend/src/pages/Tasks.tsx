@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { ErrorMessage } from '../components/ErrorMessage';
+import { LoadingSpinner } from '../components/LoadingSpinner';
 import { TaskForm } from '../components/tasks/TaskForm';
 import { TaskList } from '../components/tasks/TaskList';
 import { useCreateTask } from '../hooks/useCreateTask';
@@ -54,8 +56,8 @@ export function Tasks() {
       <div>
         <h2 className="text-lg font-semibold text-slate-900">Your tasks</h2>
         <div className="mt-3">
-          {isLoading && <p className="text-sm text-slate-500">Loading tasks…</p>}
-          {isError && <p className="text-sm text-red-600">Could not load tasks.</p>}
+          {isLoading && <LoadingSpinner label="Loading tasks…" />}
+          {isError && <ErrorMessage message="Could not load tasks." />}
           {tasks && (
             <TaskList
               tasks={tasks}

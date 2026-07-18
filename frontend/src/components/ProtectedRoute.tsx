@@ -1,11 +1,17 @@
 import { Navigate, Outlet } from 'react-router';
 import { useAuth } from '../hooks/useAuth';
+import { ErrorMessage } from './ErrorMessage';
+import { LoadingSpinner } from './LoadingSpinner';
 
 export function ProtectedRoute() {
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, authError } = useAuth();
 
   if (isLoading) {
-    return <p className="text-sm text-slate-500">Loading…</p>;
+    return <LoadingSpinner label="Checking your session…" />;
+  }
+
+  if (authError) {
+    return <ErrorMessage message="Could not verify your session. Is the backend running?" />;
   }
 
   if (!user) {
