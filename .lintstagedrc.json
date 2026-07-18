@@ -1,0 +1,5 @@
+{
+  "backend/**/*.ts": ["npm --prefix backend exec eslint -- --fix", "prettier --write"],
+  "frontend/**/*.{ts,tsx}": ["npm --prefix frontend exec eslint -- --fix", "prettier --write"],
+  "**/*.{json,md,yml,yaml}": ["prettier --write"]
+}
