@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import { JsonWebTokenError, TokenExpiredError } from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { ZodError } from 'zod';
 import { env } from '../config/env';
@@ -28,6 +29,12 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     statusCode = 409;
     message = 'Duplicate field value';
     details = err.keyValue;
+  } else if (err instanceof TokenExpiredError) {
+    statusCode = 401;
+    message = 'Session expired, please log in again';
+  } else if (err instanceof JsonWebTokenError) {
+    statusCode = 401;
+    message = 'Invalid authentication token';
   } else if (err instanceof AppError) {
     statusCode = err.statusCode;
     message = err.message;
