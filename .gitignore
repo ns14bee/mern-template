@@ -1,5 +1,6 @@
 # Claude Code local settings/plans
 .claude/
+.playwright-cli/
 
 # Logs
 logs
