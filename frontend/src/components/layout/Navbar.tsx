@@ -7,18 +7,12 @@ export function Navbar() {
   return (
     <nav className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-        <Link to="/dashboard" className="font-semibold text-slate-900">
+        <Link to={user ? '/dashboard' : '/'} className="font-semibold text-slate-900">
           MERN Template
         </Link>
         <div className="flex items-center gap-4 text-sm text-slate-600">
           {user ? (
             <>
-              <Link to="/dashboard" className="hover:text-slate-900">
-                Dashboard
-              </Link>
-              <Link to="/tasks" className="hover:text-slate-900">
-                Tasks
-              </Link>
               <span className="text-slate-400">{user.name}</span>
               <button type="button" onClick={logout} className="hover:text-slate-900">
                 Logout
